@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <title>إتمام الطلب - قِطاف</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Arabic:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+    <style>
+        body {
+            font-family: 'Noto Sans Arabic', sans-serif;
+            background: #f7f3ee;
+            margin: 0;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: auto;
+            padding: 30px 15px;
+        }
+
+        h1 {
+            text-align: center;
+            margin-bottom: 30px;
+            color: #5b3a29;
+        }
+
+        .checkout-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+        }
+
+        @media (max-width: 900px) {
+            .checkout-container {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .box {
+            background: #fff;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 6px 15px rgba(0,0,0,0.05);
+        }
+
+        h2 {
+            margin-bottom: 20px;
+            color: #6b7b45;
+        }
+
+        input, select, textarea {
+            width: 100%;
+            padding: 12px;
+            margin-bottom: 12px;
+            border-radius: 6px;
+            border: 2px solid #e0d6c9;
+            font-family: inherit;
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 80px;
+        }
+
+        .error-message {
+            color: #e74c3c;
+            font-size: 14px;
+            margin-bottom: 10px;
+            display: none;
+        }
+
+        .order-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 8px 0;
+            border-bottom: 1px solid #eee;
+        }
+
+        .total {
+            font-size: 20px;
+            font-weight: bold;
+            margin-top: 10px;
+            color: #5b3a29;
+        }
+
+        .btn-whatsapp {
+            width: 100%;
+            background: #25D366;
+            color: #fff;
+            padding: 16px;
+            border: none;
+            border-radius: 8px;
+            font-size: 18px;
+            cursor: pointer;
+            margin-top: 15px;
+        }
+
+        .btn-whatsapp i {
+            margin-left: 8px;
+        }
+
+        .loading-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(255,255,255,0.9);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            z-index: 9999;
+        }
+
+        .loader {
+            width: 50px;
+            height: 50px;
+            border: 5px solid #ddd;
+            border-top: 5px solid #6b7b45;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin-bottom: 15px;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+    <h1>إتمام الطلب</h1>
+    <div id="checkoutContainer"></div>
+</div>
+
+<div id="loadingOverlay" class="loading-overlay">
+    <div class="loader"></div>
+    <p>جاري فتح واتساب...</p>
+</div>
+
+<script>
+/* المدن */
+const omanCities = ["مسقط","صلالة","صحار","نزوى","صور","بركاء","الرستاق","إبراء"];
+
+/* تحميل الصفحة */
+function loadCheckoutPage() {
+    const cart = JSON.parse(localStorage.getItem('qitafCart')) || [];
+    const container = document.getElementById('checkoutContainer');
+
+    if (cart.length === 0) {
+        container.innerHTML = "<p style='text-align:center'>السلة فارغة</p>";
+        return;
+    }
+
+    let subtotal = 0;
+    let itemsHTML = "";
+
+    cart.forEach(item => {
+        const total = item.price * item.quantity;
+        subtotal += total;
+        itemsHTML += `
+            <div class="order-item">
+                <span>${item.name} × ${item.quantity}</span>
+                <span>${total.toFixed(2)} ر.ع</span>
+            </div>
+        `;
+    });
+
+    const tax = subtotal * 0.05;
+    const total = subtotal + tax;
+
+    let cityOptions = "<option value=''>اختر المدينة</option>";
+    omanCities.forEach(city => {
+        cityOptions += `<option value="${city}">${city}</option>`;
+    });
+
+    container.innerHTML = `
+        <div class="checkout-container">
+
+            <div class="box">
+                <h2>بيانات العميل</h2>
+
+                <input id="customerName" placeholder="الاسم الكامل">
+                <div id="nameError" class="error-message">الرجاء إدخال الاسم</div>
+
+                <input id="customerPhone" placeholder="9XXXXXXXX">
+                <div id="phoneError" class="error-message">رقم الهاتف غير صحيح</div>
+
+                <select id="customerCity">${cityOptions}</select>
+                <div id="cityError" class="error-message">اختر المدينة</div>
+
+                <input id="customerAddress" placeholder="العنوان (اختياري)">
+                <textarea id="customerNotes" placeholder="ملاحظات (اختياري)"></textarea>
+            </div>
+
+            <div class="box">
+                <h2>ملخص الطلب</h2>
+                ${itemsHTML}
+                <p>الضريبة (5%): ${tax.toFixed(2)} ر.ع</p>
+                <p class="total">الإجمالي: ${total.toFixed(2)} ر.ع</p>
+
+                <button class="btn-whatsapp" onclick="submitOrder()">
+                    <i class="fab fa-whatsapp"></i>
+                    إرسال الطلب عبر واتساب
+                </button>
+            </div>
+
+        </div>
+    `;
+}
+
+/* التحقق من البيانات */
+function validateForm() {
+    let valid = true;
+
+    const name = customerName.value.trim();
+    const phone = customerPhone.value.trim();
+    const city = customerCity.value;
+
+    nameError.style.display = name ? "none" : "block";
+    phoneError.style.display = /^9\d{8}$/.test(phone) ? "none" : "block";
+    cityError.style.display = city ? "none" : "block";
+
+    if (!name || !/^9\d{8}$/.test(phone) || !city) {
+        valid = false;
+    }
+
+    return valid;
+}
+
+/* إرسال الطلب إلى واتساب */
+async function submitOrder() {
+
+    if (!validateForm()) return;
+
+    loadingOverlay.style.display = "flex";
+
+    const cart = JSON.parse(localStorage.getItem('qitafCart')) || [];
+    let subtotal = 0;
+    let details = "";
+
+    cart.forEach((item, index) => {
+        const total = item.price * item.quantity;
+        subtotal += total;
+        details += `${index + 1}. ${item.name} × ${item.quantity} = ${total.toFixed(2)} ر.ع\n`;
+    });
+
+    const tax = subtotal * 0.05;
+    const grandTotal = subtotal + tax;
+
+    const message = `
+طلب جديد - متجر قِطاف
+
+الاسم: ${customerName.value}
+الجوال: ${customerPhone.value}
+المدينة: ${customerCity.value}
+العنوان: ${customerAddress.value || "-"}
+
+تفاصيل الطلب:
+${details}
+
+الإجمالي: ${grandTotal.toFixed(2)} ر.ع
+ملاحظات: ${customerNotes.value || "لا يوجد"}
+    `.trim();
+
+    const encodedMessage = encodeURIComponent(message);
+
+    /* 🔴 غيري الرقم إلى رقم واتساب المتجر (بدون +) */
+    const whatsappNumber = "96898253599";
+
+    const whatsappURL =
+        `https://api.whatsapp.com/send?phone=${whatsappNumber}&text=${encodedMessage}`;
+
+    await new Promise(resolve => setTimeout(resolve, 1000));
+
+    loadingOverlay.style.display = "none";
+    window.open(whatsappURL, "_blank");
+
+    localStorage.removeItem("qitafCart");
+}
+
+document.addEventListener("DOMContentLoaded", loadCheckoutPage);
+</script>
+
+</body>
+</html>

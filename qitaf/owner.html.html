@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>دخول صاحب متجر قِطاف</title>
+    <style>
+        body {
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(135deg, #3e2c1c 0%, #2a1d12 100%);
+            color: white;
+            text-align: center;
+            padding: 20px;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .container {
+            max-width: 600px;
+            background: white;
+            color: #333;
+            padding: 40px 30px;
+            border-radius: 20px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.3);
+        }
+        
+        h1 {
+            color: #3e2c1c;
+            margin-bottom: 10px;
+        }
+        
+        .subtitle {
+            color: #8a9b6e;
+            margin-bottom: 30px;
+            font-size: 18px;
+        }
+        
+        .step {
+            background: #f9f5f0;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 10px;
+            border-right: 5px solid #8a9b6e;
+            text-align: right;
+        }
+        
+        .step-number {
+            background: #8a9b6e;
+            color: white;
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            margin-left: 15px;
+            font-weight: bold;
+        }
+        
+        .login-btn {
+            display: inline-block;
+            background: #8a9b6e;
+            color: white;
+            padding: 15px 30px;
+            border-radius: 10px;
+            text-decoration: none;
+            font-size: 18px;
+            font-weight: bold;
+            margin: 20px 0;
+            border: none;
+            cursor: pointer;
+            font-family: inherit;
+        }
+        
+        .login-btn:hover {
+            background: #6d7c55;
+        }
+        
+        .password-box {
+            background: #2a1d12;
+            color: #d4b896;
+            padding: 12px 20px;
+            border-radius: 8px;
+            font-family: monospace;
+            font-size: 20px;
+            margin: 15px 0;
+            letter-spacing: 2px;
+            border: 2px dashed #d4b896;
+        }
+        
+        .note {
+            background: #fff3cd;
+            color: #856404;
+            padding: 15px;
+            border-radius: 8px;
+            margin: 25px 0;
+            border-right: 4px solid #ffc107;
+            text-align: right;
+        }
+        
+        .actions {
+            margin-top: 30px;
+        }
+        
+        .action-btn {
+            display: inline-block;
+            margin: 10px;
+            padding: 12px 25px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 600;
+        }
+        
+        .primary-btn {
+            background: #8a9b6e;
+            color: white;
+        }
+        
+        .secondary-btn {
+            background: #3e2c1c;
+            color: white;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>👑 لوحة تحكم متجر قِطاف</h1>
+        <p class="subtitle">إدارة المنتجات والتعديلات - النسخة المحدثة</p>
+        
+        <div class="step">
+            <span class="step-number">1</span>
+            <strong>رابط الدخول:</strong>
+            <p style="margin: 10px 0;">
+                <a href="admin-login.html" style="color: #3e2c1c; font-weight: bold;">
+                    admin-login.html
+                </a>
+            </p>
+        </div>
+        
+        <div class="step">
+            <span class="step-number">2</span>
+            <strong>كلمة المرور الجديدة:</strong>
+            <div class="password-box">admin123</div>
+            <p style="color: #666; font-size: 14px; margin-top: 10px;">
+                (تم تحديث كلمة المرور)
+            </p>
+        </div>
+        
+        <div class="step">
+            <span class="step-number">3</span>
+            <strong>ماذا تستطيع فعله:</strong>
+            <ul style="text-align: right; padding-right: 20px; margin: 10px 0;">
+                <li>إضافة منتجات جديدة</li>
+                <li>تعديل الأسعار</li>
+                <li>حذف منتجات</li>
+                <li>تغيير حالة المنتجات</li>
+            </ul>
+        </div>
+        
+        <div class="note">
+            💡 <strong>ملاحظة:</strong> 
+            كلمة المرور تم تغييرها إلى <strong>admin123</strong><br>
+            التغييرات تظهر مباشرة في متجر قِطاف
+        </div>
+        
+        <div class="actions">
+            <a href="admin-login.html" class="action-btn primary-btn">
+                🚀 الدخول للوحة التحكم
+            </a>
+            <a href="index.html" class="action-btn secondary-btn">
+                🏠 العودة للمتجر
+            </a>
+        </div>
+        
+        <p style="margin-top: 30px; color: #666; font-size: 14px;">
+            آخر تحديث: تم تغيير كلمة المرور إلى admin123
+        </p>
+    </div>
+</body>
+</html>

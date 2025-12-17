@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>معلومات الدخول - قِطاف</title>
+    <style>
+        body {
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(135deg, #3e2c1c 0%, #2a1d12 100%);
+            color: white;
+            text-align: center;
+            padding: 20px;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .access-container {
+            max-width: 500px;
+            background: white;
+            color: #333;
+            padding: 40px 30px;
+            border-radius: 20px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.3);
+        }
+        
+        h1 {
+            color: #3e2c1c;
+            margin-bottom: 20px;
+        }
+        
+        .info-box {
+            background: #f9f5f0;
+            padding: 25px;
+            border-radius: 15px;
+            margin: 20px 0;
+            border-right: 5px solid #8a9b6e;
+            text-align: right;
+        }
+        
+        .info-box h3 {
+            color: #3e2c1c;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .password-display {
+            background: #2a1d12;
+            color: #d4b896;
+            padding: 15px;
+            border-radius: 10px;
+            font-family: monospace;
+            font-size: 20px;
+            margin: 15px 0;
+            letter-spacing: 2px;
+            border: 2px dashed #d4b896;
+        }
+        
+        .link-display {
+            background: #e8f5e8;
+            color: #2e7d32;
+            padding: 15px;
+            border-radius: 10px;
+            margin: 15px 0;
+            word-break: break-all;
+            border: 2px solid #81c784;
+        }
+        
+        .instructions {
+            background: #fff3cd;
+            color: #856404;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 25px 0;
+            text-align: right;
+            border-right: 4px solid #ffc107;
+        }
+        
+        .btn {
+            display: inline-block;
+            padding: 14px 30px;
+            border-radius: 10px;
+            text-decoration: none;
+            font-weight: bold;
+            margin: 10px;
+            font-size: 16px;
+            transition: all 0.3s ease;
+        }
+        
+        .btn-primary {
+            background: #8a9b6e;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+        
+        .btn-primary:hover {
+            background: #6d7c55;
+        }
+        
+        .btn-copy {
+            background: #3498db;
+            color: white;
+            border: none;
+            cursor: pointer;
+            font-size: 14px;
+            padding: 10px 20px;
+        }
+        
+        .actions {
+            margin-top: 30px;
+        }
+        
+        .qr-code {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px auto;
+            display: inline-block;
+        }
+        
+        .qr-code img {
+            width: 200px;
+            height: 200px;
+        }
+    </style>
+</head>
+<body>
+    <div class="access-container">
+        <h1>👑 لوحة تحكم متجر قِطاف</h1>
+        <p style="color: #666; margin-bottom: 30px;">معلومات الدخول الكاملة لإدارة المتجر</p>
+        
+        <div class="info-box">
+            <h3><i class="fas fa-link"></i> رابط الدخول للوحة التحكم</h3>
+            <div class="link-display" id="adminLink">
+                https://qitaf-coffee.netlify.app/admin-login.html
+            </div>
+            <button class="btn-copy" onclick="copyToClipboard('adminLink')">
+                <i class="fas fa-copy"></i> نسخ الرابط
+            </button>
+        </div>
+        
+        <div class="info-box">
+            <h3><i class="fas fa-key"></i> كلمة المرور</h3>
+            <div class="password-display" id="adminPassword">
+                admin123
+            </div>
+            <button class="btn-copy" onclick="copyToClipboard('adminPassword')">
+                <i class="fas fa-copy"></i> نسخ كلمة المرور
+            </button>
+        </div>
+        
+        <div class="instructions">
+            <h3><i class="fas fa-info-circle"></i> تعليمات الاستخدام</h3>
+            <ol style="padding-right: 20px; margin: 15px 0; text-align: right;">
+                <li>افتحي رابط الدخول أعلاه</li>
+                <li>أدخلي كلمة المرور الموضحة</li>
+                <li>أنقري على زر "دخول لوحة التحكم"</li>
+                <li>سترى لوحة التحكم الكاملة</li>
+                <li>يمكنك إضافة/تعديل/حذف المنتجات</li>
+                <li>التغييرات تظهر فوراً في المتجر</li>
+            </ol>
+        </div>
+        
+        <div class="qr-code">
+            <h4 style="color: #3e2c1c; margin-bottom: 15px;">QR Code للدخول السريع</h4>
+            <!-- ضعي هنا صورة QR Code للرابط -->
+            <p style="color: #666; font-size: 14px;">
+                صوري هذا الكود بكاميرا الجوال للدخول المباشر
+            </p>
+        </div>
+        
+        <div class="actions">
+            <button class="btn btn-primary" onclick="window.open('https://qitaf-coffee.netlify.app/admin-login.html', '_blank')">
+                🚀 فتح لوحة التحكم الآن
+            </button>
+            <br>
+            <a href="https://qitaf-coffee.netlify.app" class="btn" style="background: #3e2c1c; color: white; margin-top: 15px;">
+                🏠 زيارة المتجر الرئيسي
+            </a>
+        </div>
+        
+        <p style="margin-top: 30px; color: #666; font-size: 14px;">
+            <i class="fas fa-shield-alt"></i> 
+            هذه المعلومات خاصة ولا تشاركيها إلا مع المصرح لهم
+        </p>
+    </div>
+
+    <script>
+        // دالة نسخ النص
+        function copyToClipboard(elementId) {
+            const element = document.getElementById(elementId);
+            const text = element.textContent || element.innerText;
+            
+            // استخدام Clipboard API الحديث
+            navigator.clipboard.writeText(text)
+                .then(() => {
+                    alert('تم النسخ: ' + text);
+                })
+                .catch(err => {
+                    // طريقة احتياطية
+                    const textArea = document.createElement('textarea');
+                    textArea.value = text;
+                    document.body.appendChild(textArea);
+                    textArea.select();
+                    document.execCommand('copy');
+                    document.body.removeChild(textArea);
+                    alert('تم النسخ: ' + text);
+                });
+        }
+        
+        // إضافة Font Awesome للأيقونات
+        const faScript = document.createElement('script');
+        faScript.src = 'https://kit.fontawesome.com/a076d05399.js';
+        document.head.appendChild(faScript);
+    </script>
+</body>
+</html>
